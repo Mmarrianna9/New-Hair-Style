@@ -1,6 +1,8 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+import certifi
 import mysql.connector
 from mysql.connector import Error
 import uvicorn
@@ -19,15 +21,23 @@ app.add_middleware(
 def get_db_connection():
     try:
         return mysql.connector.connect(
-            host='sql8.freesqldatabase.com',
-            database='sql8833797',
-            user='sql8833797',
-            password='dIZhIsGNk5',
-            port=3306
+            host=os.environ["DB_HOST"],
+            port=int(os.environ.get("DB_PORT", "4000")),
+            database=os.environ["DB_NAME"],
+            user=os.environ["DB_USER"],
+            password=os.environ["DB_PASSWORD"],
+            connection_timeout=10,
+            ssl_ca=certifi.where(),
+            ssl_verify_cert=True,
+            ssl_verify_identity=True,
         )
-    except Error as e:
-        print(f"Errore di connessione al DB: {e}")
-        return None
+    except KeyError as exc:
+        print(f"Variabile mancante: {exc.args[0]}", flush=True)
+    except ValueError:
+        print("Verificare DB_PORT", flush=True)
+    except Error as exc:
+        print(f"Errore MySQL: {exc.errno} ({exc.sqlstate})", flush=True)
+    return None
 
 class ChatMessage(BaseModel):
     message: str
@@ -45,7 +55,7 @@ def chat_endpoint(data: ChatMessage):
     # Verifica utente registrato nel DB
     utente_registrato = False
     if data.username and data.username.strip():
-        cursor.execute("SELECT * FROM users WHERE username = %s OR email = %s", (data.username.strip(), data.username.strip()))
+        cursor.execute("SELECT id FROM users WHERE nome = %s OR email = %s LIMIT 1", (data.username.strip(), data.username.strip()))
         user_db = cursor.fetchone()
         if user_db:
             utente_registrato = True
@@ -89,9 +99,9 @@ def chat_endpoint(data: ChatMessage):
         if turni_giorno:
             nomi_master = ", ".join(set([t['nome'] for t in turni_giorno]))
             if utente_registrato:
-                reply = f"Per la data {data.message}, il master in turno ed è libero è: **{nomi_master}**. Ora, quale servizio desideri prenotare? (Scegli dall'elenco o scrivilo qui sotto)."
+                reply = f"Per la data {data.message}, risultano in turno nella giornata (orario da confermare): **{nomi_master}**. Ora, quale servizio desideri prenotare? (Scegli dall'elenco o scrivilo qui sotto)."
             else:
-                reply = f"Per la data {data.message}, il master in turno ed è libero è: **{nomi_master}**. Per procedere, ti chiedo di fornirci il tuo **Nome e un numero di telefono** (es. Mario Rossi 3331234567)."
+                reply = f"Per la data {data.message}, risultano in turno nella giornata (orario da confermare): **{nomi_master}**. Per procedere, ti chiedo di fornirci il tuo **Nome e un numero di telefono** (es. Mario Rossi 3331234567)."
             show_picker = False
         else:
             reply = f"Ho registrato la data ({data.message}), ma purtroppo non risultano master in servizio in quel giorno. Scegli un altro orario."
@@ -100,13 +110,13 @@ def chat_endpoint(data: ChatMessage):
     # Riconosce se l'utente ha inserito Nome e Telefono (es. contiene almeno una parola e dei numeri)
     elif any(c.isdigit() for c in msg) and len(msg.split()) >= 2 and not utente_registrato:
         # Recupera i servizi disponibili dal database per mostrarli
-        cursor.execute("SELECT id, nome, prezzo FROM services")
+        cursor.execute("SELECT id, titolo AS nome, prezzo FROM services")
         servizi = cursor.fetchall()
         if servizi:
             servizi_str = ", ".join([f"**{s['nome']}** ({s['prezzo']}€)" for s in servizi])
-            reply = f"Perfetto, ho registrato i tuoi dati! Ora, cosa desideri fare? Ecco l'elenco dei servizi disponibili:\n{servizi_str}\nScrivi il nome del servizio che preferisci."
+            reply = f"Grazie! La prenotazione è ancora da confermare. Ora, cosa desideri fare? Ecco l'elenco dei servizi disponibili:\n{servizi_str}\nScrivi il nome del servizio che preferisci."
         else:
-            reply = f"Perfetto, ho registrato i tuoi dati! Quale trattamento o servizio desideri prenotare?"
+            reply = f"Grazie! La prenotazione è ancora da confermare. Quale trattamento o servizio desideri prenotare?"
         show_picker = False
 
     # Saluto iniziale
