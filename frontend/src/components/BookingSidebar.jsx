@@ -1,9 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
-
-const chatApi = axios.create({
-  baseURL: "http://localhost:8000/api"
-});
+import chatApi from "../chatApi";
 
 export default function BookingSidebar({ isOpen, onClose }) {
   const [messages, setMessages] = useState([
@@ -26,8 +22,8 @@ export default function BookingSidebar({ isOpen, onClose }) {
     try {
       const response = await chatApi.post("/chat", { 
         message: textToSend,
-        username: loggedUser 
-      });
+        username: loggedUser
+      }, { timeout: 90000 });
       const botReply = response.data.reply || "Ho ricevuto la tua richiesta.";
       const serverShowPicker = response.data.show_picker || false;
 
