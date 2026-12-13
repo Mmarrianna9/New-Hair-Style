@@ -1,124 +1,57 @@
-import React, { useState } from "react";
+import {useEffect,useRef,useState} from "react";
+import {Link} from "react-router-dom";
+import {X,Send,CalendarDays} from "lucide-react";
 import chatApi from "../chatApi";
+import "./ChatFooter.css";
 
-export default function BookingSidebar({ isOpen, onClose }) {
-  const [messages, setMessages] = useState([
-    { sender: "bot", text: "Ciao! Sono il tuo assistente virtuale di New Hair Style. Come posso aiutarti oggi?" }
-  ]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [showPicker, setShowPicker] = useState(false);
-
-  const sendMessageToBackend = async (textToSend) => {
-    if (!textToSend || !textToSend.trim() || loading) return;
-
-    setMessages((prev) => [...prev, { sender: "user", text: textToSend }]);
-    setInput("");
-    setLoading(true);
-    setShowPicker(false);
-
-    const loggedUser = localStorage.getItem("username") || null;
-
-    try {
-      const response = await chatApi.post("/chat", { 
-        message: textToSend,
-        username: loggedUser
-      }, { timeout: 90000 });
-      const botReply = response.data.reply || "Ho ricevuto la tua richiesta.";
-      const serverShowPicker = response.data.show_picker || false;
-
-      setMessages((prev) => [...prev, { sender: "bot", text: botReply }]);
-      setShowPicker(serverShowPicker);
-    } catch (err) {
-      console.error("Errore chat:", err);
-      setMessages((prev) => [...prev, { sender: "bot", text: "Mi dispiace, si è verificato un errore di connessione con il server." }]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleFormSubmit = (e) => {
+export default function BookingSidebar({isOpen,onClose,demo=false}) {
+  const panel=useRef(null), log=useRef(null);
+  const [history,update]=useState(["Ciao! Vuoi conoscere i turni di un professionista? Scrivi il suo nome oppure scegli una data."]);
+  const [pending,wait]=useState(false);
+  const [picker,show]=useState(false);
+  useEffect(()=>{
+    if(!isOpen)return;
+    const dialog=panel.current;
+    dialog.showModal();
+    const before=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    return ()=>{ dialog.close(); document.body.style.overflow=before; };
+  },[isOpen]);
+  useEffect(()=>{log.current.scrollTop=log.current.scrollHeight;},[history,pending,isOpen,picker]);
+  async function send(e){
     e.preventDefault();
-    sendMessageToBackend(input);
-  };
-
-  if (!isOpen) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/70 animate-in fade-in">
-      <div className="w-full max-w-md h-full bg-zinc-950 border-l border-white/10 shadow-2xl flex flex-col justify-between text-white p-6 relative">
-        
-        {/* Intestazione Sidebar */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
-          <div>
-            <h3 className="font-black uppercase tracking-wider text-accent-gold text-base">Assistente Virtuale</h3>
-            <p className="text-[10px] text-zinc-400 uppercase tracking-widest">New Hair Style — Treviso</p>
-          </div>
-          <button 
-            onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer font-bold"
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Corpo Chat */}
-        <div className="flex-1 overflow-y-auto flex flex-col gap-3 pr-1 mb-4">
-          {messages.map((msg, index) => (
-            <div 
-              key={index} 
-              className={`p-3 rounded-2xl text-xs leading-relaxed max-w-[85%] ${
-                msg.sender === "user" 
-                  ? "ml-auto bg-accent-gold text-black font-medium rounded-br-none" 
-                  : "mr-auto bg-zinc-900 border border-white/10 text-zinc-200 rounded-bl-none"
-              }`}
-            >
-              {msg.text}
-            </div>
-          ))}
-          {loading && (
-            <div className="mr-auto bg-zinc-900 border border-white/10 text-zinc-400 p-3 rounded-2xl text-xs rounded-bl-none animate-pulse">
-              Sto scrivendo...
-            </div>
-          )}
-        </div>
-
-        {/* Selettore Calendario / Ora a comparsa */}
-        {showPicker && (
-          <div className="mb-3 p-3 bg-zinc-900 border border-amber-400/50 rounded-xl flex flex-col gap-2">
-            <label className="text-[11px] text-amber-400 font-bold uppercase tracking-wider">Seleziona Data e Ora:</label>
-            <input 
-              type="datetime-local" 
-              onChange={(e) => {
-                if (e.target.value) {
-                  const formatted = e.target.value.replace("T", " ");
-                  sendMessageToBackend(formatted);
-                }
-              }}
-              className="bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-amber-400 cursor-pointer"
-            />
-          </div>
-        )}
-
-        {/* Input Invio Messaggio */}
-        <form onSubmit={handleFormSubmit} className="flex gap-2 pt-2 border-t border-white/10 bg-zinc-950">
-          <input 
-            type="text" 
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Scrivi un messaggio..." 
-            className="flex-1 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-amber-400"
-          />
-          <button 
-            type="submit" 
-            disabled={loading}
-            className="bg-accent-gold text-black px-5 py-3 rounded-xl font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform cursor-pointer disabled:opacity-50"
-          >
-            Invia
-          </button>
+    const form=e.currentTarget;
+    const value=form.elements.text.value.trim();
+    if(!value||pending)return;
+    const message=picker?value.replace("T"," "):value;
+    form.reset();
+    update(old=>[...old,message]);
+    wait(true);
+    try{
+      const data=demo?{reply:"Esempio di turno del salone · Martedì – sabato, 09:00 – 18:00. Per scegliere un trattamento apri Prenota.",show_picker:false}:
+        (await chatApi.post("/chat",{message,username:localStorage.getItem("username")||null},{timeout:90000})).data;
+      update(old=>[...old,String(data.reply||"Riprova tra poco.").replaceAll("**","").replace(/(\d{1,2}:\d{2}):(?=\s)/g,"$1")]);
+      show(Boolean(data.show_picker));
+    }catch{update(old=>[...old,"Non riesco a collegarmi al salone. Riprova tra poco."]);show(false);}
+    finally{wait(false);}
+  }
+  return <dialog ref={panel} className="nh-chat" aria-labelledby="nh-title" onCancel={onClose} onClick={e=>{if(e.target===panel.current)onClose();}}>
+    <div className="nh-window">
+      <header><div><small>New Hair Style</small><h2 id="nh-title">Assistente del salone</h2></div>
+        <button aria-label="Chiudi chat" onClick={onClose}><X size={21}/></button></header>
+      <div role="log" aria-label="Conversazione" ref={log} className="nh-log">
+        {history.map((line,i)=><p key={i} className={i%2?"nh-me":""}>{line}</p>)}
+        {pending&&<p role="status">Attendo la risposta del salone…</p>}
+      </div>
+      <div className="nh-controls">
+        <p>{demo?"Anteprima · Risposte simulate":"I turni sono indicativi. Completa la prenotazione nel modulo."}</p>
+        <div><button disabled={pending} onClick={()=>show(!picker)}><CalendarDays size={16}/> {picker?"Scrivi un messaggio":"Scegli data e ora"}</button>
+        <Link to="/booking" onClick={onClose}>Prenota ↗</Link></div>
+        <form onSubmit={send}>
+          <input key={String(picker)} required name="text" type={picker?"datetime-local":"text"} aria-label={picker?"Data e ora":"Messaggio"} placeholder="Scrivi un messaggio…" disabled={pending}/>
+          <button type="submit" disabled={pending} aria-label="Invia"><Send size={19}/></button>
         </form>
-
       </div>
     </div>
-  );
+  </dialog>;
 }

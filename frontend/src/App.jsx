@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import './App.css';
 import api from './api';
 
 // Componenti
 import Navbar from './components/Navbar'; 
-import BarbersList from './components/BarbersList';
+import Footer from './components/Footer';
 import BookingForm from './components/BookingForm';
 import AdminDashboard from './components/AdminDashboard';
 import ServiceList from './components/ServiceList';
@@ -45,115 +45,34 @@ const GlobalBackground = () => {
   );
 };
 
-// Sezione Home Principale con Card dei Master (basate sulla tabella masters del DB)
-const HomeView = ({ onOpenSidebar }) => {
-  const [masters, setMasters] = useState([]);
 
+import Hero from './components/Hero';
+import Team from './components/Team';
+import catalog from './catalog.json';
+import { useLocation } from 'react-router-dom';
+import './Salone.css';
+
+function PageStart() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
+
+function HomeView({onOpenSidebar}) {
+  const [masters, setMasters] = useState(catalog.masters);
   useEffect(() => {
-    api.get('/admin/barbers')
-      .then(res => setMasters(res.data))
-      .catch(err => console.error("Errore caricamento master:", err));
+    const controller = new AbortController();
+    api.get('/admin/barbers', {signal: controller.signal})
+      .then(({data}) => { if (Array.isArray(data) && data.length) setMasters(data); })
+      .catch(() => {});
+    return () => controller.abort();
   }, []);
-
-  return (
-    <div className="w-full max-w-7xl mx-auto px-4 pb-20 pt-44 flex flex-col items-center text-center">
-      
-      {/* Titolo Principale */}
-      <div className="mb-20 z-10 w-full flex flex-col items-center">
-        <h1 className="text-6xl md:text-8xl font-black uppercase italic drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)] tracking-tight">
-          New <span className="text-accent-gold">Hair</span> Style
-        </h1>
-        <p className="mt-3 text-zinc-200 uppercase tracking-[0.4em] text-[10px] font-bold drop-shadow-lg">Luxury Barbering Experience — Treviso</p>
-        
-        <button 
-          onClick={onOpenSidebar}
-          className="mt-8 bg-accent-gold text-black font-black uppercase tracking-widest text-xs px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer"
-        >
-          💬 Apri Assistente / Prenota
-        </button>
-      </div>
-
-      {/* SEZIONE MASTER (Prepresi direttamente dal database masters: Marco, Alice, Dany, Monica, Rebecca) */}
-      <div className="w-full z-10 mb-28">
-        <h3 className="text-2xl font-black uppercase tracking-widest text-white mb-10 text-left border-b border-white/10 pb-4">
-          I Nostri Maestri
-        </h3>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 px-2 md:px-0">
-          {masters.length > 0 ? (
-            masters.map((master) => (
-              <div key={master.id} className="group bg-zinc-950/80 border border-white/10 rounded-2xl p-4 flex flex-col text-left shadow-xl hover:border-accent-gold/55 transition-all">
-                
-                {/* FOTO MASTER */}
-                <div className="w-full aspect-square overflow-hidden rounded-xl bg-zinc-900 relative">
-                  <img 
-                    src={master.foto_url || `/images/barbers/${master.nome.toLowerCase()}.jpg`} 
-                    alt={master.nome} 
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    onError={(e) => { e.target.src = '/images/barbers/marco.jpg'; }}
-                  />
-                </div>
-                
-                {/* DESCRIZIONE E DETTAGLI DAL DB */}
-                <div className="mt-4 flex flex-col flex-grow justify-between">
-                  <div>
-                    <h4 className="font-black uppercase text-accent-gold text-base tracking-wider">{master.nome}</h4>
-                    <p className="text-[11px] text-zinc-400 mt-1.5 leading-snug font-medium line-clamp-3">
-                      {master.biografia}
-                    </p>
-                  </div>
-                  
-                  <button 
-                    onClick={onOpenSidebar}
-                    className="mt-4 inline-flex items-center gap-1.5 text-white font-black text-[10px] uppercase tracking-widest group-hover:text-accent-gold transition-colors cursor-pointer pt-2 border-t border-white/5"
-                  >
-                    <span>Prenota ora</span> 
-                    <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </button>
-                </div>
-
-              </div>
-            ))
-          ) : (
-            <div className="text-zinc-500 text-xs col-span-full text-center py-6">Caricamento maestri in corso...</div>
-          )}
-        </div>
-      </div>
-
-      {/* Box Chi Siamo & Info In Basso */}
-      <div className="w-full max-w-5xl bg-zinc-950/90 border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.8)] z-10 text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          <div className="lg:col-span-2">
-            <h3 className="text-2xl font-black uppercase tracking-wider text-accent-gold mb-4">Il Nostro Salone</h3>
-            <p className="text-zinc-300 text-sm leading-relaxed mb-6">
-              Dal 2010, New Hair Style unisce la cura millimetrica del dettaglio e l'autentica arte del grooming maschile e femminile a Treviso. Nella nostra sede in <span className="text-white font-semibold">Via Roma</span> offriamo trattamenti sartoriali per capelli e barba all'interno di un'atmosfera ricercata e rilassante.
-            </p>
-            <div className="text-xs text-zinc-400 font-bold uppercase tracking-wider">
-              📍 Via Roma 10, 31100 Treviso (TV)
-            </div>
-          </div>
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-4 w-full justify-end">
-            <a 
-              href="https://www.google.com/maps/search/?api=1&query=New+Hair+Style+Via+Roma+Treviso" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-full bg-accent-gold text-black text-center py-3.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-amber-400 transition-colors shadow-lg"
-            >
-              🗺️ Apri la Mappa
-            </a>
-            <a 
-              href="tel:+39422123456" 
-              className="w-full bg-white/5 border border-white/10 text-white text-center py-3.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all"
-            >
-              📞 Telefona in Salone
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  );
-};
+  return <>
+    <Hero onOpenSidebar={onOpenSidebar}/>
+    <Team masters={masters} onOpenSidebar={onOpenSidebar}/>
+    
+  </>;
+}
 
 // Componente Login Admin
 const AdminLogin = ({ onLoginSuccess }) => {
@@ -204,37 +123,15 @@ export default function App() {
   return (
     <Router>
       <div className="relative min-h-screen flex flex-col font-sans text-white overflow-x-hidden bg-black">
-        <GlobalBackground />
+        <PageStart /><GlobalBackground />
         
         <Navbar onOpenSidebar={() => setIsSidebarOpen(true)} />
 
         <main className="relative z-10 flex-grow flex flex-col items-center justify-center">
           <Routes>
             <Route path="/" element={<HomeView onOpenSidebar={() => setIsSidebarOpen(true)} />} />
-            <Route path="/services" element={
-              <div className="w-full max-w-4xl mx-auto px-4 py-24 animate-in fade-in">
-                <div className="text-center mb-12">
-                  <h2 className="text-3xl font-black uppercase tracking-tight text-white">Listino Trattamenti</h2>
-                  <div className="w-12 h-1 bg-accent-gold mx-auto mt-3 rounded-full"></div>
-                </div>
-                <ServiceList />
-              </div>
-            } />
-            <Route path="/booking" element={
-              <div className="w-full max-w-[1300px] mx-auto px-4 py-24 animate-in fade-in">
-                <div className="flex flex-row items-center justify-center gap-8 md:gap-16">
-                  <div className="hidden lg:block"><BarbersList position="left" /></div>
-                  <div className="w-full max-w-xl bg-white text-black rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.6)] p-10 z-20">
-                    <div className="text-center mb-10">
-                      <h2 className="text-2xl font-black uppercase tracking-tight text-black">Il Tuo Appuntamento</h2>
-                      <div className="w-10 h-1 bg-accent-gold mx-auto mt-2 rounded-full"></div>
-                    </div>
-                    <BookingForm />
-                  </div>
-                  <div className="hidden lg:block"><BarbersList position="right" /></div>
-                </div>
-              </div>
-            } />
+            <Route path="/services" element={<ServiceList />} />
+            <Route path="/booking" element={<BookingForm />} />
             <Route path="/reviews" element={<Recensioni />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -245,9 +142,7 @@ export default function App() {
 
         <BookingSidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-        <footer className="relative z-10 py-6 text-[9px] text-center text-zinc-600 uppercase tracking-[0.5em] border-t border-white/5 mt-auto">
-          Treviso — © 2026 New Hair Style
-        </footer>
+        <Footer onOpenSidebar={() => setIsSidebarOpen(true)} />
       </div>
     </Router>
   );

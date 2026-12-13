@@ -1,0 +1,28 @@
+.nh-account{width:100%;min-height:100svh;display:grid;place-items:center;background:#f6f1e8;color:#292522;font:15px system-ui;padding:118px 5vw 50px}
+.nh-access{width:min(100%,1020px);display:grid;grid-template-columns:45% 55%;border:1px solid #dfd2c3;border-radius:16px;overflow:hidden;background:#fffcf6;box-shadow:0 16px 55px #4e382015}
+.nh-photo{isolation:isolate;position:relative;display:flex;align-items:end;background:#211e19;padding:44px;color:#fff4e5;font:clamp(34px,4vw,56px)/1 Georgia,serif;letter-spacing:-.05em}
+.nh-photo img,.nh-photo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.nh-photo:after{content:"";background:linear-gradient(transparent 25%,#16110ef2)}
+.nh-photo em{color:#ecc098}
+.nh-account small{display:block;color:#82502d;font:600 11px system-ui;text-transform:uppercase;letter-spacing:.23em}
+.nh-photo small{color:#edc39f;margin-top:18px}
+.nh-fields{padding:clamp(32px,4vw,64px)}
+.nh-fields h1{font:400 clamp(38px,4vw,56px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:12px 0 26px}
+.nh-fields em,.nh-fields a{color:#88522d}
+.nh-fields form,.nh-fields fieldset{display:grid;gap:16px;min-width:0}
+.nh-fields legend,.nh-fields p{font:14px/1.5 system-ui;color:#685949}
+.nh-fields legend{margin-bottom:10px}
+.nh-fields label{font-weight:550;font-size:14px;display:block;min-width:0}
+.nh-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nh-fields input{display:block;min-width:0;width:100%;border:1px solid #c9b9a8;border-radius:6px;padding:12px;margin-top:6px;background:white;font:16px system-ui}
+.nh-fields :focus-visible{outline:2px solid #97623c;outline-offset:2px}
+.nh-secret{position:relative}
+.nh-secret input{padding-right:48px}
+.nh-secret button{position:absolute;bottom:1px;right:1px;width:44px;height:44px;display:grid;place-items:center;color:#79583d;cursor:pointer}
+.nh-fields button[type=submit]{padding:15px;border-radius:6px;color:#261c14;background:linear-gradient(115deg,#cc9d76,#edc9a7);font-weight:600;cursor:pointer;margin-top:5px}
+.nh-fields button:hover{filter:brightness(1.07)}
+.nh-fields>p{margin-top:22px;text-align:center}
+.nh-fields a{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.nh-fields [role=status]{border-left:2px solid #996239;padding-left:12px}
+@media(max-width:760px){.nh-access{grid-template-columns:100%;max-width:520px}.nh-account{padding:86px 4vw 32px}.nh-photo{padding:24px;min-height:140px}.nh-photo small{margin-top:8px}.nh-fields{padding:26px 20px}.nh-fields h1{margin-bottom:20px}}
+@media(max-width:380px){.nh-pair{grid-template-columns:1fr}}

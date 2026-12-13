@@ -1,0 +1,28 @@
+.nh-chat{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(100vw,440px);height:100dvh;max-height:100dvh;max-width:100%;border:0;background:#f8f4ec;color:#292522;font:15px/1.5 system-ui}
+.nh-chat::backdrop{background:#1714119c}
+.nh-window{display:flex;flex-direction:column;height:100%;overflow:auto}
+.nh-chat header,.nh-controls div,.nh-controls form,.nh-chat button,.nh-end button{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nh-chat header{padding:22px;background:#242322;color:#fff4e5}
+.nh-chat small,.nh-end h2{color:#ebbb94;font:600 11px system-ui;letter-spacing:.18em;text-transform:uppercase}
+.nh-chat h2{font:28px Georgia,serif;margin-top:6px}
+.nh-chat button,.nh-end button{cursor:pointer;min-height:44px;min-width:44px;justify-content:center}
+.nh-log{flex:1;min-height:110px;overflow:auto;padding:20px;overscroll-behavior:contain}
+.nh-log p{width:fit-content;max-width:90%;white-space:pre-line;overflow-wrap:anywhere;border-radius:16px 16px 16px 2px;background:white;padding:13px 16px;margin-bottom:14px}
+.nh-log .nh-me{margin-left:auto;background:#ebc8a9;border-radius:16px 16px 2px}
+.nh-controls{padding:16px 18px max(20px,env(safe-area-inset-bottom));border-top:1px solid #d5c6b7}
+.nh-controls p{font-size:13px;color:#62584f}
+.nh-controls div{color:#784522;font-weight:600;font-size:14px;margin:6px 0}
+.nh-controls input{min-width:0;flex:1;background:white;border:1px solid #d5c6b7;padding:12px;border-radius:8px;font-size:16px}
+.nh-controls form button{background:#292522;color:#f6cda8;border-radius:8px}
+.nh-chat button:disabled{opacity:.55}
+.nh-end{position:relative;z-index:10;background:#222120;color:#f6ebde;font:14px/1.85 system-ui;padding:52px 7vw 24px}
+.nh-end>div{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.nh-end>div,.nh-end small{max-width:1220px;margin:auto}
+.nh-end .nh-sign{display:block;font:36px Georgia,serif;letter-spacing:-.04em;margin-bottom:12px}
+.nh-end em,.nh-end a:hover{color:#e4b38d}
+.nh-end h2{margin:8px 0 16px}
+.nh-end nav a{display:block;width:fit-content}
+.nh-end button{margin-top:16px;border:1px solid #bd936e;color:#edc29e;border-radius:6px;padding:0 18px}
+.nh-end button:hover{background:#45372c}
+.nh-end small{display:block;margin-top:36px;border-top:1px solid #ffffff24;padding-top:20px;color:#d3c3b4}
+@media(max-width:740px){.nh-end>div{grid-template-columns:1fr;gap:22px}.nh-end nav a{display:inline-block;margin-right:18px;padding:8px 0}.nh-chat h2{font-size:23px}}

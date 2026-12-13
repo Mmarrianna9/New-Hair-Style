@@ -1,29 +1,39 @@
-import React, { useEffect, useState } from 'react';
-import api from '../api';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import api from "../api";
+import catalog from "../catalog.json";
 
-const ServiceList = () => {
-    const [services, setServices] = useState([]);
+const groups = ["Tutti", "Taglio e styling", "Barba", "Colore", "Trattamenti"];
+const euro = new Intl.NumberFormat("it-IT", {style:"currency", currency:"EUR",minimumFractionDigits:0});
+function group(title) {
+  if (/barba/i.test(title)) return groups[2];
+  if (/post-color|trattamento|maschera|depilazione|permanente/i.test(title)) return groups[4];
+  if (/color/i.test(title)) return groups[3];
+  return groups[1];
+}
 
-    useEffect(() => {
-        api.get('/services')
-            .then(res => setServices(res.data))
-            .catch(err => console.error("Errore nel caricamento servizi:", err));
-    }, []);
-
-    return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 text-black">
-            {services.map(service => (
-                <div key={service.id} className="bg-white/90 backdrop-blur-md border border-zinc-200 p-5 rounded-2xl shadow-xl hover:border-amber-400 transition-all">
-                    <h3 className="font-black text-lg uppercase text-black">{service.titolo}</h3>
-                    <p className="text-zinc-600 text-xs mt-1">{service.descrizione}</p>
-                    <div className="mt-4 flex justify-between items-center border-t border-zinc-100 pt-3">
-                        <span className="font-black text-amber-600 text-base">€ {service.prezzo}</span>
-                        <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">{service.durataMinuti} min</span>
-                    </div>
-                </div>
-            ))}
-        </div>
-    );
-};
-
-export default ServiceList;
+export default function ServiceList() {
+  const [items,setItems] = useState(catalog.services);
+  const [filter,setFilter] = useState(groups[0]);
+  const [offline,setOffline] = useState(false);
+  useEffect(() => {
+    const c = new AbortController();
+    api.get("/services",{signal:c.signal,timeout:12000}).then(({data})=>{
+      if (Array.isArray(data) && data.length) setItems(data);
+      else setOffline(true);
+    }).catch(()=>{ if (!c.signal.aborted) setOffline(true); });
+    return () => c.abort();
+  },[]);
+  return <section className="nh-price">
+    <header><small>New Hair Style　 /　 Treviso</small>
+      <h1>Listino <em>trattamenti</em></h1>
+      <div className="nh-filters">{groups.map(g=><button type="button" key={g} aria-pressed={g===filter} onClick={()=>setFilter(g)}>{g}</button>)}</div>
+    </header>
+    {offline && <p role="status">Listino dimostrativo. Aggiornamento online non disponibile.</p>}
+    <ul>{items.filter(s=>filter===groups[0] || group(s.titolo)===filter).map(s=>
+      <li key={s.id}><div><h2>{s.titolo}</h2><p>{s.descrizione}</p></div>
+        <div><strong>{euro.format(s.prezzo)}</strong><p>{s.durataMinuti ?? s.durata_minuti} min</p></div>
+      </li>)}</ul>
+    <Link to="/booking">Prenota un appuntamento　↗</Link>
+  </section>;
+}

@@ -1,0 +1,176 @@
+{
+  "masters": [
+    {
+      "id": 1,
+      "nome": "Marco",
+      "biografia": "Master Barber con oltre 15 anni di esperienza nelle sfumature classiche e moderne.",
+      "foto_url": "/images/barbers/marco.jpg"
+    },
+    {
+      "id": 2,
+      "nome": "Alice",
+      "biografia": "Specializzata in tagli moderni, styling creativo e cura della barba.",
+      "foto_url": "/images/barbers/alice.jpg"
+    },
+    {
+      "id": 3,
+      "nome": "Dany",
+      "biografia": "Esperto di tagli tradizionali, rasatura a lama libera con panno caldo.",
+      "foto_url": "/images/barbers/dany.jpg"
+    },
+    {
+      "id": 4,
+      "nome": "Monica",
+      "biografia": "Maestra dello stile contemporaneo, trattamenti benessere e cura del capello.",
+      "foto_url": "/images/barbers/monica.jpg"
+    },
+    {
+      "id": 5,
+      "nome": "Rebecca",
+      "biografia": "Specialista in look di tendenza, sfumature geometriche e styling avanzato.",
+      "foto_url": "/images/barbers/rebecca.jpg"
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "titolo": "Taglio Classico Uomo",
+      "descrizione": "Taglio tradizionale con lavaggio, massaggio cute e styling finale.",
+      "prezzo": 25,
+      "durataMinuti": 30
+    },
+    {
+      "id": 2,
+      "titolo": "Taglio Sfumato Moderno",
+      "descrizione": "Sfumatura a macchinetta o a mano ad alta precisione con finitura a lama.",
+      "prezzo": 28,
+      "durataMinuti": 40
+    },
+    {
+      "id": 3,
+      "titolo": "Rasatura Tradizionale Barba",
+      "descrizione": "Trattamento completo barba con panno caldo, oli essenziali e rasoio a mano libera.",
+      "prezzo": 20,
+      "durataMinuti": 25
+    },
+    {
+      "id": 4,
+      "titolo": "Regolatura Barba Express",
+      "descrizione": "Rifinitura e modellatura della barba con tagliacapelli e forbici.",
+      "prezzo": 15,
+      "durataMinuti": 20
+    },
+    {
+      "id": 5,
+      "titolo": "Combo Taglio & Barba",
+      "descrizione": "Pacchetto completo: taglio capelli su misura e cura della barba con panno caldo.",
+      "prezzo": 40,
+      "durataMinuti": 60
+    },
+    {
+      "id": 6,
+      "titolo": "Taglio Bambino (fino a 10 anni)",
+      "descrizione": "Taglio dedicato ai più piccoli con prodotti delicati.",
+      "prezzo": 18,
+      "durataMinuti": 25
+    },
+    {
+      "id": 7,
+      "titolo": "Taglio Capelli Lunghi Uomo",
+      "descrizione": "Taglio e scalatura per capelli lunghi con trattamenti idratanti.",
+      "prezzo": 32,
+      "durataMinuti": 45
+    },
+    {
+      "id": 8,
+      "titolo": "Colore Capelli Uomo (Copertura Grigio)",
+      "descrizione": "Servizio colore rapido ed effetto naturale per mimetizzare i capelli bianchi.",
+      "prezzo": 25,
+      "durataMinuti": 30
+    },
+    {
+      "id": 9,
+      "titolo": "Decolorazione & Sbiancamento",
+      "descrizione": "Schiaritura totale o colpi di sole avanzati.",
+      "prezzo": 50,
+      "durataMinuti": 60
+    },
+    {
+      "id": 10,
+      "titolo": "Trattamento Anticedimento / Cute",
+      "descrizione": "Massaggio cute profondo con fiale rivitalizzanti anticaduta.",
+      "prezzo": 22,
+      "durataMinuti": 20
+    },
+    {
+      "id": 11,
+      "titolo": "Maschera Nera Purificante Viso",
+      "descrizione": "Trattamento esfoliante e purificante per punti neri e pulizia del viso.",
+      "prezzo": 15,
+      "durataMinuti": 15
+    },
+    {
+      "id": 12,
+      "titolo": "Lavaggio Relax & Styling",
+      "descrizione": "Shampoo specifico con massaggio rilassante e asciugatura con prodotti professionali.",
+      "prezzo": 12,
+      "durataMinuti": 15
+    },
+    {
+      "id": 13,
+      "titolo": "Depilazione Contorno Orecchie/Naso (Ceretta)",
+      "descrizione": "Rifinitura pulita con cera professionale per un look impeccabile.",
+      "prezzo": 8,
+      "durataMinuti": 10
+    },
+    {
+      "id": 14,
+      "titolo": "Trattamento Lisciante alla Cheratina",
+      "descrizione": "Trattamento anticrespo a lunga durata per capelli ribelli.",
+      "prezzo": 60,
+      "durataMinuti": 60
+    },
+    {
+      "id": 15,
+      "titolo": "Taglio e Trattamento Spa Barba",
+      "descrizione": "Servizio barba di lusso con scrub esfoliante e maschera nutriente.",
+      "prezzo": 30,
+      "durataMinuti": 35
+    },
+    {
+      "id": 16,
+      "titolo": "Permanente Capelli Uomo",
+      "descrizione": "Trattamento per dare movimento, volume o ricci definiti.",
+      "prezzo": 55,
+      "durataMinuti": 75
+    },
+    {
+      "id": 17,
+      "titolo": "Ritocco Contorni (Senza Taglio)",
+      "descrizione": "Rifinitura gratuita o rapida dei contorni tra un taglio e altro.",
+      "prezzo": 10,
+      "durataMinuti": 15
+    },
+    {
+      "id": 18,
+      "titolo": "Trattamento Ristrutturante Post-Color",
+      "descrizione": "Maschera intensiva ricostituente per capelli trattati chimicamente.",
+      "prezzo": 20,
+      "durataMinuti": 20
+    },
+    {
+      "id": 19,
+      "titolo": "Styling Sposa / Evento Speciale",
+      "descrizione": "Pettinatura ed acconciatura curata nei minimi dettagli per cerimonie.",
+      "prezzo": 45,
+      "durataMinuti": 45
+    },
+    {
+      "id": 20,
+      "titolo": "Consulenza Immagine & Taglio",
+      "descrizione": "Analisi approfondita del viso e del capello per trovare il look perfetto.",
+      "prezzo": 15,
+      "durataMinuti": 30
+    }
+  ]
+}

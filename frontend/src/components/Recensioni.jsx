@@ -1,41 +1,37 @@
+import { Link } from "react-router-dom";
+import salon from "../assets/images/sfondo2.jpg";
+import "./Recensioni.css";
+
+const reviews = [
+  ["Marco B.", "Professionalità e competenza straordinarie. Frequento il salone da anni e non deludono mai. Taglio perfetto e curato nei minimi dettagli."],
+  ["Luca R.", "Ambiente accogliente e pulito. Oltre vent'anni di esperienza si vedono tutti nella precisione del servizio e nella consulenza d'immagine."],
+  ["Andrea P.", "Servizio impeccabile per la barba e capelli. Staff gentile e sempre aggiornato sulle ultime tendenze. Consigliatissimo a Treviso!"]
+];
+
 export default function Recensioni() {
   return (
-    <section id="recensioni" className="relative w-full min-h-screen bg-zinc-900 text-white flex flex-col justify-between">
-      
-      {/* Metà pagina superiore con immagine/sfondo */}
-      <div className="w-full h-[50vh] relative overflow-hidden flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url('/sitoweb/images/moderno1.jpg')" }}>
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="relative z-10 text-center px-4">
-          <h2 className="text-4xl font-bold uppercase tracking-wider mb-2">Cosa dicono di noi</h2>
-          <p className="text-zinc-300 text-sm tracking-widest">La fiducia dei nostri clienti a Treviso</p>
-        </div>
+    <section id="recensioni" className="nh-reviews" aria-labelledby="reviews-title">
+      <header>
+        <small>New Hair Style　 /　 Treviso</small>
+        <h1 id="reviews-title">Le parole <em>dei clienti</em></h1>
+      </header>
+      <div className="nh-quotes">
+        {reviews.map(([name, text]) => (
+          <figure key={name}>
+            <div className="nh-rating">
+              <span aria-hidden="true">“</span>
+              <span role="img" aria-label="5 stelle su 5">★★★★★</span>
+            </div>
+            <blockquote>{text}</blockquote>
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))}
       </div>
-
-      {/* Sezione inferiore con le recensioni */}
-      <div className="w-full py-12 px-6 bg-zinc-950 flex-1">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-lg">
-            <div className="text-amber-500 mb-2">★★★★★</div>
-            <p className="text-zinc-300 text-sm italic mb-4">"Professionalità e competenza straordinarie. Frequento il salone da anni e non deludono mai. Taglio perfetto e curato nei minimi dettagli."</p>
-            <span className="text-xs font-bold text-amber-500 uppercase tracking-wider">- Marco B.</span>
-          </div>
-
-          <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-lg">
-            <div className="text-amber-500 mb-2">★★★★★</div>
-            <p className="text-zinc-300 text-sm italic mb-4">"Ambiente accogliente e pulito. Oltre vent'anni di esperienza si vedono tutti nella precisione del servizio e nella consulenza d'immagine."</p>
-            <span className="text-xs font-bold text-amber-500 uppercase tracking-wider">- Luca R.</span>
-          </div>
-
-          <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-lg">
-            <div className="text-amber-500 mb-2">★★★★★</div>
-            <p className="text-zinc-300 text-sm italic mb-4">"Servizio impeccabile per la barba e capelli. Staff gentile e sempre aggiornato sulle ultime tendenze. Consigliatissimo a Treviso!"</p>
-            <span className="text-xs font-bold text-amber-500 uppercase tracking-wider">- Andrea P.</span>
-          </div>
-
-        </div>
+      <div className="nh-visit">
+        <img src={salon} alt="" />
+        <h2>Ti aspettiamo <em>in salone</em></h2>
+        <Link to="/booking">Prenota un appuntamento <span aria-hidden="true">↗</span></Link>
       </div>
-
     </section>
   );
 }
